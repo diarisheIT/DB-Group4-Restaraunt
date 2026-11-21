@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.DS_Store
+# Built locally from schema.sql + seed.sql; rebuild before submitting.
+database/app.db
+# Course handout and big submission files stay out of the repo.
+COMP3278_Group_Project_Instructions.pdf
+video.mp4
+video.mov
+*.zip

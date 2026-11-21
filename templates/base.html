@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 16px; color: #222; }
+    a { color: #b5442c; }
+    header a { text-decoration: none; font-weight: 700; font-size: 1.3rem; }
+    form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 16px 0; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+    input, select, button { font: inherit; padding: 6px 8px; }
+    button { background: #b5442c; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+    th { background: #f6f2ef; }
+    .error { color: #a00; background: #fee; padding: 8px; }
+    details pre { background: #f6f6f6; padding: 8px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header><a href="{{ url_for('index') }}">{{ app_name }}</a></header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

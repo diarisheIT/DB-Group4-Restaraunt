@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Features</h1>
+<ol>
+  {% for f in features %}
+  <li><a href="{{ url_for('feature', fid=loop.index0) }}">{{ f.title }}</a> — {{ f.description }}</li>
+  {% endfor %}
+</ol>
+{% endblock %}

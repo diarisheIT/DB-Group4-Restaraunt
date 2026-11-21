@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ f.title }} · {{ app_name }}{% endblock %}
+{% block content %}
+<h1>{{ f.title }}</h1>
+<p>{{ f.description }}</p>
+
+{% if f.fields %}
+<form method="get">
+  {% for fld in f.fields %}
+  {% set val = values.get(fld.name, fld.default) | string %}
+  <label>{{ fld.label }}
+    {% if fld.type == "select" %}
+    <select name="{{ fld.name }}">
+      {% for opt_value, opt_label in options[fld.name] %}
+      <option value="{{ opt_value }}" {% if opt_value | string == val %}selected{% endif %}>{{ opt_label }}</option>
+      {% endfor %}
+    </select>
+    {% elif fld.type == "number" %}
+    <input type="number" name="{{ fld.name }}" value="{{ val }}" required>
+    {% elif fld.type == "datetime" %}
+    <input type="datetime-local" name="{{ fld.name }}" value="{{ val }}" required>
+    {% endif %}
+  </label>
+  {% endfor %}
+  <button type="submit" name="run" value="1">Show</button>
+</form>
+{% endif %}
+
+{% if error %}
+<p class="error">Query error: {{ error }}</p>
+{% elif rows is not none %}
+<p>{{ rows | length }} row(s)</p>
+<table>
+  <thead><tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    {% for row in rows %}<tr>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<details><summary>SQL</summary><pre>{{ f.sql }}</pre></details>
+{% endblock %}
