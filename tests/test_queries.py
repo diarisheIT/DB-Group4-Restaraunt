@@ -22,7 +22,7 @@ class TestQueries(unittest.TestCase):
         assert not bad_fks, bad_fks
 
     def test_tables_have_enough_rows(self):
-        small = {"diets"}  # fixed list of values, allowed fewer than 10
+        small = {"diet"}  # fixed list of values, allowed fewer than 10
         for (table,) in self.db.execute("SELECT name FROM sqlite_master WHERE type = 'table'"):
             n = self.db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
             self.assertGreaterEqual(n, 1 if table in small else 10, table)

@@ -15,10 +15,8 @@
       <option value="{{ opt_value }}" {% if opt_value | string == val %}selected{% endif %}>{{ opt_label }}</option>
       {% endfor %}
     </select>
-    {% elif fld.type == "number" %}
-    <input type="number" name="{{ fld.name }}" value="{{ val }}" required>
-    {% elif fld.type == "datetime" %}
-    <input type="datetime-local" name="{{ fld.name }}" value="{{ val }}" required>
+    {% else %}
+    <input type="{{ fld.type }}" name="{{ fld.name }}" value="{{ val }}" required>
     {% endif %}
   </label>
   {% endfor %}
