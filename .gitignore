@@ -8,3 +8,5 @@ COMP3278_Group_Project_Instructions.pdf
 video.mp4
 video.mov
 *.zip
+# Starter kit is reference only (we use Option B: our own app).
+COMP3278_starter_kit/

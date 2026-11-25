@@ -29,7 +29,7 @@ Check every query still works: `python3 -m unittest discover tests`
 |------|------------|
 | `database/schema.sql` | One `CREATE TABLE` per table, with primary and foreign keys |
 | `database/seed.sql` | Sample data (`INSERT`s), at least 10 rows per table |
-| `database/build.sql` | Builds `app.db`. **Stand-in: replace with the one from the Moodle starter kit** |
+| `database/build.sql` | Builds `app.db` (provided by the starter kit, do not change) |
 | `queries.py` | All features: one labelled SQL query each. Most edits happen here |
 | `app.py` | Flask app; shows one page per feature. Opens the database read-only |
 | `templates/` | HTML pages (looks are not graded) |
@@ -37,28 +37,32 @@ Check every query still works: `python3 -m unittest discover tests`
 
 `database/app.db` is not in git: everyone builds it locally with step 1.
 
-## Data model
+## Data model (matches the ER diagram)
 
-`districts`, `cuisines`, `diets`, `customers`, `restaurants`, `dining_tables` (weak entity of
-restaurant), `discounts`, `reviews`, plus `reservations` (customer books a table) and
-`restaurant_diets` (many-to-many restaurant ↔ diet). See `database/schema.sql`.
+`district`, `cuisine`, `diet`, `customer`, `restaurant` (in one district, `is_partner` flag),
+`restaurant_cuisine` and `restaurant_diet` (many-to-many), `dining_table` (belongs to a restaurant;
+`table_number` unique per restaurant), `reservation` (customer books a table for a date and
+start/end time), `review` (customer rates a restaurant). See `database/schema.sql`.
 
 ## Features
 
 | # | Feature | Type | Owner |
 |---|---------|------|-------|
-| 1 | Restaurants in a selected district | Basic | Muneeb / Huang / Andrew |
-| 2 | Filter restaurants by cuisine, diet and price tier | Basic (JOIN) | Muneeb / Huang / Andrew |
-| 3 | A customer's reservation history | Basic (JOIN) | Muneeb / Huang / Andrew |
-| 4 | Tables in a restaurant seating at least n guests | Basic | Muneeb / Huang / Andrew |
-| 5 | Top-rated restaurants by district (avg > 4.5, ≥ 5 reviews) | Advanced: JOIN + GROUP BY + HAVING | TBD |
-| 6 | Available tables at a date/time | Advanced: NOT IN subquery | TBD |
+| 1 | Restaurants in a selected district | Basic | Andrew |
+| 2 | Filter restaurants by cuisine, diet and max price tier | JOIN | TBD |
+| 3 | A customer's reservation history | JOIN | Andrew |
+| 4 | Tables in a restaurant seating at least n guests | Basic | Huang |
+| 5 | Top-rated restaurants by district (avg > 4.5, >= 5 reviews) | Advanced: JOIN + GROUP BY + HAVING | Andrew |
+| 6 | Available tables for a date and time slot | Advanced: NOT EXISTS subquery | Huang |
 | 7 | Busiest dining hours | Advanced: GROUP BY + COUNT | TBD |
-| 8 | VIP diners (> 5 completed reservations) | Advanced: JOIN + GROUP BY + HAVING | TBD |
+| 8 | VIP diners (> 5 completed reservations at partner restaurants) | Advanced: JOIN + GROUP BY + HAVING | Huang |
 | 9 | Restaurants where similar customers eat | Advanced: IN subquery + JOIN + GROUP BY | TBD |
 
-All 9 have a first-draft query in `queries.py`. Owners: check yours returns exactly what the
-feature asks for, and be ready to explain it in the video.
+The sample data is built so each condition visibly matters: e.g. Trattoria Lucca has a 5.0 average but
+only 4 reviews (excluded by feature 5), Spice Route averages exactly 4.5 (excluded), and customer
+Ming Lee has 7 completed reservations but only 4 at partner restaurants (excluded by feature 8).
+Feature 6 default (Harbour Dim Sum House, 2026-12-05 19:00-21:00) has one blocking booking, one
+17:00-19:00 booking that only touches the slot, and one cancelled booking.
 
 ## How to contribute
 
@@ -70,8 +74,7 @@ Changing a table? Update `seed.sql` and any queries that use it in the same bran
 
 ## Still to do
 
-- [ ] ER diagram (≥ 6 entity sets, keys, cardinality, participation) matching `schema.sql`
-- [ ] Replace `database/build.sql` with the provided one from the starter kit
+- [ ] ER diagram: add participation constraints (lecture notation); `schema.sql` already matches it
 - [ ] Review the sample data and each query against the feature wording
 - [ ] Report (`report.pdf`, ≤ 5 pages, from `report_template.docx`) and video (≤ 5 min, everyone speaks)
 - [ ] Final: rebuild `app.db`, delete `.venv`, zip as `COMP3278_Project_<student number>.zip`, test the zip
