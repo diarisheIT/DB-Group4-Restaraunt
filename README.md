@@ -63,19 +63,3 @@ only 4 reviews (excluded by feature 5), Spice Route averages exactly 4.5 (exclud
 Ming Lee has 7 completed reservations but only 4 at partner restaurants (excluded by feature 8).
 Feature 6 default (Harbour Dim Sum House, 2026-12-05 19:00-21:00) has one blocking booking, one
 17:00-19:00 booking that only touches the slot, and one cancelled booking.
-
-## How to contribute
-
-1. `git pull`, then make a branch: `git checkout -b feature-5-top-rated`
-2. Edit `schema.sql` / `seed.sql` / `queries.py`, rebuild the database, run the tests, try the page.
-3. Commit, push, and open a pull request. One teammate reviews before merging.
-
-Changing a table? Update `seed.sql` and any queries that use it in the same branch, and tell the group.
-
-## Still to do
-
-- [ ] ER diagram: add participation constraints (lecture notation); `schema.sql` already matches it
-- [ ] Review the sample data and each query against the feature wording
-- [ ] Report (`report.pdf`, ≤ 5 pages, from `report_template.docx`) and video (≤ 5 min, everyone speaks)
-- [ ] Final: rebuild `app.db`, delete `.venv`, zip as `COMP3278_Project_<student number>.zip`, test the zip
-- [ ] Deadline: **Wed 2 Dec 2026, 23:59 HKT** on Moodle
